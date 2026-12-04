@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "teams": {
+      "$teamId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

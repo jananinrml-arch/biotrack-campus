@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d32">
+  <title>BioTrack Campus</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CAMPUS BIODIVERSITY REGISTER</div>
+      <h1>🌿 BioTrack Campus</h1>
+      <p class="subtitle">Field team GPS tracker</p>
+    </div>
+    <div id="connection" class="pill offline">Not connected</div>
+  </header>
+
+  <main>
+    <section id="joinPanel" class="panel join-panel">
+      <h2>Join your survey team</h2>
+      <p>Enter the shared team code and your survey name. Location sharing starts only when you press Start tracking.</p>
+      <label>Shared team access code
+        <input id="teamCode" type="password" autocomplete="off" placeholder="Enter team code">
+      </label>
+      <label>Your name or member ID
+        <input id="memberName" maxlength="40" placeholder="e.g. M01 - Janani">
+      </label>
+      <button id="joinBtn" class="primary">Join team</button>
+      <p id="joinError" class="error" role="alert"></p>
+      <p class="fineprint">Use only with the consent of all survey members. This prototype requires an HTTPS connection (GitHub Pages provides HTTPS).</p>
+    </section>
+
+    <section id="appPanel" hidden>
+      <div class="toolbar panel">
+        <div>
+          <div class="eyebrow">TEAM</div>
+          <strong id="teamLabel">Connected team</strong>
+          <span id="memberLabel" class="muted"></span>
+        </div>
+        <div class="actions">
+          <button id="startBtn" class="primary">Start tracking</button>
+          <button id="stopBtn" class="danger" disabled>Stop & save</button>
+          <button id="leaveBtn" class="quiet">Leave</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat panel"><span>Team members online</span><strong id="onlineCount">0</strong></div>
+        <div class="stat panel"><span>Your route points</span><strong id="pointCount">0</strong></div>
+        <div class="stat panel"><span>Tracking status</span><strong id="trackStatus">Stopped</strong></div>
+      </div>
+
+      <section class="panel map-panel">
+        <div class="map-heading">
+          <div><h2>Live team map</h2><p class="muted">Latest shared positions and your current route</p></div>
+          <button id="locateBtn" class="quiet">My location</button>
+        </div>
+        <div id="map" aria-label="Map showing survey team locations"></div>
+        <p class="fineprint">Keep this page open and the screen awake during the survey for more reliable GPS recording. Background tracking is not guaranteed in a browser.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Team members</h2>
+        <ul id="memberList" class="member-list"><li class="muted">Waiting for team locations…</li></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Saved route</h2>
+        <p id="routeMessage" class="muted">Your route is saved point-by-point while tracking.</p>
+        <button id="exportBtn" class="quiet" disabled>Export my route (GPX)</button>
+      </section>
+    </section>
+  </main>
+
+  <footer>BioTrack Campus · Student fieldwork prototype · GPS is collected only while tracking is active</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
